@@ -823,7 +823,7 @@ def build():
                                 <!-- 膠囊 1: 天氣與穿搭 -->
                                 <button type="button" onclick="toggleSubPanel('weather')" id="btn-capsule-weather" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-stone-200 hover:border-sky-300 font-bold transition flex items-center gap-1.5 shadow-2xs">
                                     <span id="capsule-weather-icon">⛅</span>
-                                    <span id="capsule-weather-text">5°C ~ 13°C</span>
+                                    <span id="capsule-weather-text">5°C ~ 13°C (歷年均溫)</span>
                                     <span class="text-[10px] text-stone-400 font-mono" id="capsule-weather-arrow">▾</span>
                                 </button>
 
@@ -868,17 +868,23 @@ def build():
                                     <div class="flex items-center gap-2.5">
                                         <span id="day-weather-icon" class="text-2xl drop-shadow-xs">⛅</span>
                                         <div>
-                                            <div class="flex items-center gap-2">
+                                            <div class="flex flex-wrap items-center gap-2">
                                                 <span id="day-weather-city" class="text-xs font-black text-slate-800">熊本市區</span>
                                                 <span id="day-weather-condition" class="cute-pill bg-sky-100 text-sky-800 font-bold text-[11px]">晴時多雲</span>
                                                 <span id="day-weather-temp" class="text-xs font-mono font-black text-rose-600 bg-white px-2 py-0.5 rounded-md border border-rose-200 shadow-2xs">5°C ~ 13°C</span>
+                                                <span id="day-weather-source-badge" class="cute-pill bg-amber-100 text-amber-800 font-bold text-[10px]">📊 12月歷年氣候參考</span>
                                             </div>
-                                            <div class="text-[11px] text-slate-500 font-medium mt-0.5" id="day-weather-feeling">涼冷乾爽・早晚溫差大 ｜ 降水機率：10%</div>
+                                            <div class="text-[11px] text-slate-500 font-medium mt-0.5" id="day-weather-feeling">涼冷乾爽・早晚溫差大 ｜ 出發前 16 天起自動更新即時預報</div>
                                         </div>
                                     </div>
-                                    <button type="button" onclick="openTab('checklist')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold transition flex items-center gap-1 shadow-2xs">
-                                        <span>🧳</span> 7 天天氣穿搭指南 ↗
-                                    </button>
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=430000" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold transition flex items-center gap-1 shadow-2xs">
+                                            <span>🇯🇵</span> 日本氣象廳 ↗
+                                        </a>
+                                        <button type="button" onclick="openTab('checklist')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold transition flex items-center gap-1 shadow-2xs">
+                                            <span>🧳</span> 7 天天氣穿搭指南 ↗
+                                        </button>
+                                    </div>
                                 </div>
                                 <div class="text-[11px] text-slate-700 bg-white/85 p-2.5 rounded-xl border border-sky-100/80 flex items-start gap-1.5 shadow-2xs">
                                     <span class="shrink-0 text-sm">🧥</span>
@@ -2043,7 +2049,10 @@ def build():
                                 <p class="text-xs text-slate-500 font-medium">出發日期：2026/12/22 ~ 12/28 ｜ 熊本・阿蘇・黑川・高千穗・宮崎・鹿兒島</p>
                             </div>
                         </div>
-                        <span class="cute-pill bg-sky-100 text-sky-800 font-bold text-xs">洋蔥式穿法最舒適</span>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="packing-weather-source-badge" class="cute-pill bg-amber-100 text-amber-800 font-bold text-[11px]">📊 12月歷年氣候參考（出發前16天更新預報）</span>
+                            <span class="cute-pill bg-sky-100 text-sky-800 font-bold text-xs">洋蔥式穿法最舒適</span>
+                        </div>
                     </div>
 
                     <!-- 7 天逐日天氣橫向對照卡片 -->
@@ -2340,10 +2349,71 @@ def build():
                 initStamps();
                 updateTopClock();
                 setInterval(updateTopClock, 1000);
+                fetchLiveWeatherForecast();
             }} catch (err) {{
                 console.error("Initialization error:", err);
             }}
         }});
+
+        function mapWmoWeather(code) {{
+            if (code === 0) return {{ icon: '☀️', text: '晴朗無雲' }};
+            if (code === 1 || code === 2) return {{ icon: '🌤️', text: '晴時多雲' }};
+            if (code === 3) return {{ icon: '☁️', text: '陰天多雲' }};
+            if (code === 45 || code === 48) return {{ icon: '🌫️', text: '山區起霧' }};
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return {{ icon: '🌧️', text: '有雨' }};
+            if ((code >= 71 && code <= 77) || code === 85 || code === 86) return {{ icon: '❄️', text: '降雪警戒' }};
+            if (code >= 95) return {{ icon: '⛈️', text: '雷陣雨' }};
+            return {{ icon: '⛅', text: '多雲時晴' }};
+        }}
+
+        async function fetchLiveWeatherForecast() {{
+            const dayCoords = [
+                {{ idx: 0, date: '2026-12-22', lat: 32.8032, lon: 130.7079 }},
+                {{ idx: 1, date: '2026-12-23', lat: 33.0769, lon: 131.1422 }},
+                {{ idx: 2, date: '2026-12-24', lat: 31.9111, lon: 131.4239 }},
+                {{ idx: 3, date: '2026-12-25', lat: 31.5966, lon: 130.5571 }},
+                {{ idx: 4, date: '2026-12-26', lat: 31.5966, lon: 130.5571 }},
+                {{ idx: 5, date: '2026-12-27', lat: 31.8602, lon: 130.8705 }},
+                {{ idx: 6, date: '2026-12-28', lat: 32.8032, lon: 130.7079 }}
+            ];
+            let liveCount = 0;
+            try {{
+                await Promise.all(dayCoords.map(async (cfg) => {{
+                    const dayObj = TRIP_DATA.daily_itinerary[cfg.idx];
+                    if (!dayObj || !dayObj.weather) return;
+                    const url = `https://api.open-meteo.com/v1/forecast?latitude=${{cfg.lat}}&longitude=${{cfg.lon}}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${{cfg.date}}&end_date=${{cfg.date}}`;
+                    const res = await fetch(url);
+                    if (!res.ok) return;
+                    const json = await res.json();
+                    const d = json && json.daily;
+                    if (!d || !d.time || !d.time.length) return;
+                    const tMin = d.temperature_2m_min && d.temperature_2m_min[0];
+                    const tMax = d.temperature_2m_max && d.temperature_2m_max[0];
+                    const wCode = d.weather_code && d.weather_code[0];
+                    const pop = d.precipitation_probability_max && d.precipitation_probability_max[0];
+                    if (tMin == null || tMax == null) return;
+                    const mapped = mapWmoWeather(wCode);
+                    dayObj.weather.temp_min = Math.round(tMin);
+                    dayObj.weather.temp_max = Math.round(tMax);
+                    dayObj.weather.temp_display = `${{Math.round(tMin)}}°C ~ ${{Math.round(tMax)}}°C`;
+                    dayObj.weather.icon = mapped.icon;
+                    dayObj.weather.condition = mapped.text;
+                    dayObj.weather.pop = pop != null ? `${{pop}}%` : null;
+                    dayObj.weather.is_live = true;
+                    liveCount++;
+                }}));
+                if (liveCount > 0) {{
+                    renderDayDetails(currentDayIndex || 0);
+                    const pBadge = document.getElementById('packing-weather-source-badge');
+                    if (pBadge) {{
+                        pBadge.className = 'cute-pill bg-emerald-100 text-emerald-800 font-bold text-[11px]';
+                        pBadge.textContent = `📡 已更新 Open-Meteo 即時預報 (${{liveCount}}/7天)`;
+                    }}
+                }}
+            }} catch (e) {{
+                // 尚未進入預報視窗或離線時保持歷年氣候參考
+            }}
+        }}
 
         function fireChristmasCheer() {{
             confetti({{
@@ -2707,7 +2777,9 @@ def build():
             const weatherCapText = document.getElementById('capsule-weather-text');
             const weatherCapIcon = document.getElementById('capsule-weather-icon');
             if (weather) {{
-                if (weatherCapText) weatherCapText.textContent = `${{weather.temp_min}}°C ~ ${{weather.temp_max}}°C ${{weather.condition}}`;
+                const isLive = !!weather.is_live;
+                const condLabel = isLive ? weather.condition : `${{weather.temp_min}}°C ~ ${{weather.temp_max}}°C`;
+                if (weatherCapText) weatherCapText.textContent = isLive ? `${{weather.temp_min}}°C ~ ${{weather.temp_max}}°C ${{weather.condition}}` : `${{condLabel}} (歷年均溫)`;
                 if (weatherCapIcon) weatherCapIcon.textContent = weather.icon || '⛅';
                 const cityEl = document.getElementById('day-weather-city');
                 if (cityEl) cityEl.textContent = weather.city || '';
@@ -2715,8 +2787,22 @@ def build():
                 if (condEl) condEl.textContent = weather.condition || '';
                 const tempEl = document.getElementById('day-weather-temp');
                 if (tempEl) tempEl.textContent = weather.temp_display || `${{weather.temp_min}}°C ~ ${{weather.temp_max}}°C`;
+                const srcBadge = document.getElementById('day-weather-source-badge');
+                if (srcBadge) {{
+                    if (isLive) {{
+                        srcBadge.className = 'cute-pill bg-emerald-100 text-emerald-800 font-bold text-[10px]';
+                        srcBadge.textContent = '📡 Open-Meteo 即時預報';
+                    }} else {{
+                        srcBadge.className = 'cute-pill bg-amber-100 text-amber-800 font-bold text-[10px]';
+                        srcBadge.textContent = '📊 12月歷年氣候參考';
+                    }}
+                }}
                 const feelEl = document.getElementById('day-weather-feeling');
-                if (feelEl) feelEl.textContent = `${{weather.feeling}} ｜ 降水機率：${{weather.pop}}`;
+                if (feelEl) {{
+                    feelEl.textContent = isLive && weather.pop != null
+                        ? `${{weather.feeling}} ｜ 降水機率：${{weather.pop}}`
+                        : `${{weather.feeling}} ｜ 出發前 16 天起自動更新逐日預報`;
+                }}
                 const clothEl = document.getElementById('day-weather-clothing');
                 if (clothEl) clothEl.textContent = weather.clothing || '';
             }}
@@ -5090,7 +5176,7 @@ function doGet(e) {{
                     div.innerHTML = `
                         <div class="flex items-center gap-2 min-w-0 flex-1 pr-2">
                             <span class="${{isChecked ? 'text-emerald-600' : 'text-stone-300'}} text-sm shrink-0">${{isChecked ? '❄️' : '⚪'}}</span>
-                            <span class="truncate sm:overflow-visible sm:whitespace-normal font-bold">${{item.item}}</span>
+                            <span class="truncate sm:overflow-visible sm:whitespace-normal font-bold">${{escapeHtml(item.item || item.name || '')}}</span>
                         </div>
                         ${{item.critical ? '<span class="cute-pill bg-red-100 text-red-700 shrink-0 whitespace-nowrap text-[10px] font-black">必帶</span>' : ''}}
                     `;
