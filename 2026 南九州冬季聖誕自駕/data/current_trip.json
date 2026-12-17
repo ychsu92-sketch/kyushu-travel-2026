@@ -477,15 +477,17 @@
       },
       "weather": {
         "city": "熊本市區 (辛島町/上下通)",
-        "condition": "晴時多雲",
-        "icon": "⛅",
-        "temp_min": 5,
+        "condition": "晨霧・多雲乾爽",
+        "icon": "🌫️",
+        "temp_min": 1,
         "temp_max": 13,
-        "temp_display": "5°C ~ 13°C",
-        "pop": null,
-        "feeling": "涼冷乾爽・早晚溫差大",
-        "clothing": "長袖發熱衣 + 針織毛衣 + 防風防寒夾克，配舒適長褲。入夜商店街逛街風大，可備輕薄圍巾。",
-        "is_climate_avg": true
+        "temp_display": "1°C ~ 13°C",
+        "pop": "1%",
+        "feeling": "清晨低溫起霧・日夜溫差達 12°C",
+        "clothing": "發熱衣 + 毛衣 + 防風保暖夾克，配舒適長褲。傍晚下機及夜間逛商店街僅 1~5°C，圍巾必備。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     },
     {
@@ -814,15 +816,17 @@
       },
       "weather": {
         "city": "阿蘇高地 ➔ 黑川溫泉秘湯",
-        "condition": "山區冷冽・初雪/結霜警戒",
-        "icon": "❄️",
-        "temp_min": -1,
-        "temp_max": 6,
-        "temp_display": "-1°C ~ 6°C (火山口體感 -3°C)",
-        "pop": null,
-        "feeling": "極度寒冷・高山風勢強勁",
-        "clothing": "⚠️ 全趟最冷！必穿防風防水長版厚羽絨、保暖毛帽、圍巾、厚手套、防滑保暖球鞋（步道易結霜）。",
-        "is_climate_avg": true
+        "condition": "陰天多雲・微涼乾爽",
+        "icon": "☁️",
+        "temp_min": 1,
+        "temp_max": 14,
+        "temp_display": "1°C ~ 14°C",
+        "pop": "13%",
+        "feeling": "比往年溫和・早晚山區仍寒涼",
+        "clothing": "洋蔥式穿搭！白天高溫可達 14°C 相當舒適，但大觀峰風大與黑川入夜會降至 1°C，備好防風羽絨外套與毛帽。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     },
     {
@@ -1116,15 +1120,17 @@
       },
       "weather": {
         "city": "高千穗峽 ➔ 宮崎日向灘",
-        "condition": "高地多雲 ➔ 海岸晴朗",
-        "icon": "🌤️",
-        "temp_min": 2,
-        "temp_max": 12,
-        "temp_display": "高千穗 2°C~8°C ｜ 宮崎 7°C~14°C",
-        "pop": null,
-        "feeling": "晨間山林濕涼・午後海岸舒適",
-        "clothing": "洋蔥式穿搭！上午高千穗溪谷划船穿保暖防風外套，下午抵達宮崎溫暖如春，可脫下厚外套。",
-        "is_climate_avg": true
+        "condition": "陰天多雲・溫暖舒適",
+        "icon": "☁️",
+        "temp_min": 6,
+        "temp_max": 17,
+        "temp_display": "高千穗 6°C~16°C ｜ 宮崎 11°C~17°C",
+        "pop": "20%~29%",
+        "feeling": "體感舒適偏暖・留意零星陣雨",
+        "clothing": "高千穗峽谷早晚微涼穿防風外套，午後抵宮崎高溫 17°C 溫暖舒適，穿開襟毛衣或薄夾克即可，建議隨身帶摺疊傘。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     },
     {
@@ -1432,15 +1438,17 @@
       },
       "weather": {
         "city": "宮崎日南海岸 ➔ 鹿兒島",
-        "condition": "冬日暖陽・海風徐徐",
-        "icon": "☀️",
-        "temp_min": 7,
-        "temp_max": 15,
-        "temp_display": "7°C ~ 15°C",
-        "pop": null,
-        "feeling": "溫和舒適・海濱紫外線強",
-        "clothing": "太陽眼鏡、輕量防風外套、休閒鞋。青島鬼之洗衣板與摩艾石像需多走戶外步道，穿著好走輕便。",
-        "is_climate_avg": true
+        "condition": "多雲偶毛毛雨・白天溫暖",
+        "icon": "🌦️",
+        "temp_min": 6,
+        "temp_max": 18,
+        "temp_display": "6°C ~ 18°C",
+        "pop": "17%",
+        "feeling": "全趟最暖日・海濱偶有細雨",
+        "clothing": "長袖上衣 + 輕便防潑水風衣即可（白天高溫 18°C），攜帶摺疊傘或連帽外套應對海邊細雨，好走防滑鞋為主。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     },
     {
@@ -1727,15 +1735,17 @@
       },
       "weather": {
         "city": "鹿兒島市區・櫻島火山",
-        "condition": "晴朗・渡輪海風",
-        "icon": "🌤️",
+        "condition": "偶有毛毛雨・渡輪海風",
+        "icon": "🌧️",
         "temp_min": 6,
-        "temp_max": 14,
-        "temp_display": "6°C ~ 14°C",
-        "pop": null,
-        "feeling": "海灣風大・室內車內暖氣足",
-        "clothing": "舒適毛衣 + 連帽防風外套。搭乘櫻島渡輪甲板風大，仙巖園參觀步道好走，入室內有暖氣。",
-        "is_climate_avg": true
+        "temp_max": 15,
+        "temp_display": "6°C ~ 15°C",
+        "pop": "39%",
+        "feeling": "降雨機率較高・海灣風勢明顯",
+        "clothing": "防潑水連帽防風外套 + 摺疊傘必備！搭櫻島渡輪甲板風雨較涼，晚間開始有冷空氣南下，可多帶一件中層刷毛。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     },
     {
@@ -2022,15 +2032,17 @@
       },
       "weather": {
         "city": "霧島高原 ➔ 人吉 ➔ 熊本",
-        "condition": "高原微涼・多雲時晴",
-        "icon": "⛅",
-        "temp_min": 2,
-        "temp_max": 11,
-        "temp_display": "霧島高原 2°C~9°C ｜ 熊本 5°C~12°C",
-        "pop": null,
-        "feeling": "山區冷涼・溫泉區溫暖舒適",
-        "clothing": "厚外套、圍巾、好走球鞋。參拜霧島神宮與高千穗牧場戶外寬闊，建議隨身攜帶保暖帽子。",
-        "is_climate_avg": true
+        "condition": "寒流急凍・霧島降雪警戒",
+        "icon": "❄️",
+        "temp_min": -3,
+        "temp_max": 10,
+        "temp_display": "霧島 -3°C~6°C ｜ 熊本 0°C~10°C",
+        "pop": "25%",
+        "feeling": "⚠️ 寒流報到驟降 10°C・高原有降雪機率",
+        "clothing": "⚠️ 本趟極寒重頭戲！務必穿上最厚防風防水羽絨、保暖發熱衣褲、毛帽、圍巾、厚手套與防滑保暖鞋，山區駕車注意路面結冰。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     },
     {
@@ -2257,15 +2269,17 @@
       },
       "weather": {
         "city": "熊本市區 (熊本城/機場返台)",
-        "condition": "晴朗・舒適返台日",
-        "icon": "☀️",
-        "temp_min": 4,
-        "temp_max": 12,
-        "temp_display": "4°C ~ 12°C",
-        "pop": null,
-        "feeling": "乾爽少雨・登城運動舒適",
-        "clothing": "登熊本城天守閣梯級多，穿透氣舒適內搭 + 方便收納的輕暖羽絨外套，回台後好脫下收進行李。",
-        "is_climate_avg": true
+        "condition": "寒流濕冷・偶有細雨",
+        "icon": "🌧️",
+        "temp_min": -2,
+        "temp_max": 5,
+        "temp_display": "-2°C ~ 5°C",
+        "pop": "14%",
+        "feeling": "⚠️ 全日極寒（最高僅 5°C）・晨間結霜",
+        "clothing": "清晨低至 -2°C、白天最高也僅 5°C！厚羽絨外套、發熱衣與暖暖包必備；建議可穿好脫好收的防風厚外套，進機場與回台方便收納。",
+        "is_climate_avg": false,
+        "is_live": true,
+        "forecast_updated_at": "2026-12-17 13:40"
       }
     }
   ],
