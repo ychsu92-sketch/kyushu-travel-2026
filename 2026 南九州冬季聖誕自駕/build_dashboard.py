@@ -822,8 +822,8 @@ def build():
                             <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold" id="day-capsule-bar">
                                 <!-- 膠囊 1: 天氣與穿搭 -->
                                 <button type="button" onclick="toggleSubPanel('weather')" id="btn-capsule-weather" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-stone-200 hover:border-sky-300 font-bold transition flex items-center gap-1.5 shadow-2xs">
-                                    <span id="capsule-weather-icon">🌫️</span>
-                                    <span id="capsule-weather-text">1°C ~ 13°C 晨霧・多雲乾爽</span>
+                                    <span id="capsule-weather-icon">🌤️</span>
+                                    <span id="capsule-weather-text">5°C ~ 14°C 晴時多雲・乾爽舒適</span>
                                     <span class="text-[10px] text-stone-400 font-mono" id="capsule-weather-arrow">▾</span>
                                 </button>
 
@@ -2046,11 +2046,11 @@ def build():
                             <span class="text-2xl drop-shadow-xs">❄️</span>
                             <div>
                                 <h4 class="text-sm font-black text-slate-800">2026 南九州 7 天冬季氣象預報與防寒打包指南</h4>
-                                <p class="text-xs text-slate-500 font-medium">出發日期：2026/12/22 ~ 12/28 ｜ ⚠️ <strong>前暖後急凍</strong>：12/22~25 溫暖 (13~18°C)，12/27~28 寒流急凍 (-3~6°C)</p>
+                                <p class="text-xs text-slate-500 font-medium">出發日期：2026/12/22 ~ 12/28 ｜ ⚠️ <strong>寒流提前至 12/26</strong>：前4天暖和 (12~19°C)，12/26 暴跌雨雪、12/27 霧島最低 -3°C</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            <span id="packing-weather-source-badge" class="cute-pill bg-emerald-100 text-emerald-800 font-bold text-[11px]">📡 2026/12/17 最新預報（Open-Meteo 即時連動）</span>
+                            <span id="packing-weather-source-badge" class="cute-pill bg-emerald-100 text-emerald-800 font-bold text-[11px]">📡 2026/12/20 最新預報（Open-Meteo 即時連動）</span>
                             <span class="cute-pill bg-sky-100 text-sky-800 font-bold text-xs">洋蔥式穿法最舒適</span>
                         </div>
                     </div>
@@ -2061,11 +2061,11 @@ def build():
                         <div class="bg-white/95 p-3 rounded-xl border border-sky-100 shadow-2xs space-y-1">
                             <div class="flex items-center justify-between font-black">
                                 <span class="text-red-600 font-mono">DAY 1 (12/22)</span>
-                                <span>🌫️ 晨霧・多雲</span>
+                                <span>🌤️ 晴時多雲</span>
                             </div>
                             <div class="text-slate-800 font-bold">熊本市區 (辛島町/下通)</div>
-                            <div class="text-rose-600 font-mono font-black text-sm">1°C ~ 13°C ｜ 🌧️1%</div>
-                            <div class="text-[11px] text-slate-500 leading-tight">早晚溫差達 12°C！發熱衣+針織衫+防風外套，夜間逛街備圍巾。</div>
+                            <div class="text-rose-600 font-mono font-black text-sm">5°C ~ 14°C ｜ 🌧️0%</div>
+                            <div class="text-[11px] text-slate-500 leading-tight">乾爽少雨！發熱衣+毛衣+防風外套，夜間逛街備輕薄圍巾。</div>
                         </div>
                         <!-- Day 2 -->
                         <div class="bg-white/95 p-3 rounded-xl border border-sky-100 shadow-2xs space-y-1">
@@ -2074,60 +2074,60 @@ def build():
                                 <span>☁️ 陰天多雲</span>
                             </div>
                             <div class="text-slate-800 font-bold">阿蘇草千里・黑川溫泉</div>
-                            <div class="text-indigo-700 font-mono font-black text-sm">1°C ~ 14°C ｜ 🌧️13%</div>
-                            <div class="text-[11px] text-slate-600 leading-tight">白天較預期溫和，但大觀峰風大且入夜降至 1°C，仍需備防風羽絨與毛帽。</div>
+                            <div class="text-indigo-700 font-mono font-black text-sm">1°C ~ 12°C ｜ 🌧️8%</div>
+                            <div class="text-[11px] text-slate-600 leading-tight">降雨機率低，大觀峰風大與黑川入夜降至 1°C，備防風羽絨與毛帽。</div>
                         </div>
                         <!-- Day 3 -->
                         <div class="bg-white/95 p-3 rounded-xl border border-sky-100 shadow-2xs space-y-1">
                             <div class="flex items-center justify-between font-black">
                                 <span class="text-red-600 font-mono">DAY 3 (12/24)</span>
-                                <span>☁️ 陰天・偏暖</span>
+                                <span>🌫️ 多雲・晨霧</span>
                             </div>
                             <div class="text-slate-800 font-bold">高千穗峽 ➔ 宮崎日向灘</div>
-                            <div class="text-emerald-700 font-mono font-black text-sm">6°C ~ 17°C ｜ 🌧️29%</div>
-                            <div class="text-[11px] text-slate-500 leading-tight">高千穗 6~16°C、宮崎 11~17°C 溫暖舒適，備輕便摺疊傘以防陣雨。</div>
+                            <div class="text-emerald-700 font-mono font-black text-sm">4°C ~ 17°C ｜ 🌧️12%</div>
+                            <div class="text-[11px] text-slate-500 leading-tight">高千穗 4~15°C、宮崎 8~17°C 偏暖舒適，留意晨間能見度。</div>
                         </div>
                         <!-- Day 4 -->
                         <div class="bg-white/95 p-3 rounded-xl border border-sky-100 shadow-2xs space-y-1">
                             <div class="flex items-center justify-between font-black">
                                 <span class="text-red-600 font-mono">DAY 4 (12/25)</span>
-                                <span>🌦️ 偶細雨・暖和</span>
+                                <span>☁️ 陰天・最暖</span>
                             </div>
                             <div class="text-slate-800 font-bold">宮崎日南海岸 ➔ 鹿兒島</div>
-                            <div class="text-amber-700 font-mono font-black text-sm">6°C ~ 18°C ｜ 🌧️17%</div>
-                            <div class="text-[11px] text-slate-500 leading-tight">全趟最暖日（高溫 18°C）！穿輕便防潑水風衣、好走鞋並帶摺疊傘。</div>
+                            <div class="text-amber-700 font-mono font-black text-sm">9°C ~ 19°C ｜ 🌧️35%</div>
+                            <div class="text-[11px] text-slate-500 leading-tight">全趟最暖日 (高溫 19°C)！穿輕便防潑水風衣並備摺疊傘。</div>
                         </div>
                         <!-- Day 5 -->
-                        <div class="bg-white/95 p-3 rounded-xl border border-sky-100 shadow-2xs space-y-1">
+                        <div class="bg-gradient-to-b from-sky-100/60 to-white p-3 rounded-xl border-2 border-sky-400 shadow-2xs space-y-1 relative">
+                            <span class="absolute -top-2 right-2 text-[10px] bg-sky-600 text-white font-black px-1.5 py-0.5 rounded-full shadow-2xs">❄️ 寒流雨雪 75%</span>
                             <div class="flex items-center justify-between font-black">
                                 <span class="text-red-600 font-mono">DAY 5 (12/26)</span>
-                                <span>🌧️ 偶毛毛雨</span>
+                                <span>❄️ 急凍・雨雪</span>
                             </div>
                             <div class="text-slate-800 font-bold">櫻島火山・鹿兒島市區</div>
-                            <div class="text-rose-600 font-mono font-black text-sm">6°C ~ 15°C ｜ 🌧️39%</div>
-                            <div class="text-[11px] text-slate-500 leading-tight">全趟降雨機率最高，渡輪甲板風雨涼！防潑水連帽外套＋雨具必備。</div>
+                            <div class="text-sky-700 font-mono font-black text-sm">1°C ~ 9°C ｜ 🌧️75%</div>
+                            <div class="text-[11px] text-slate-700 leading-tight font-medium">暴跌 10°C 且高雨雪機率！防水厚羽絨、雨傘、渡輪保暖全上！</div>
                         </div>
                         <!-- Day 6 -->
-                        <div class="bg-gradient-to-b from-sky-100/60 to-white p-3 rounded-xl border-2 border-sky-400 shadow-2xs space-y-1 relative">
-                            <span class="absolute -top-2 right-2 text-[10px] bg-sky-600 text-white font-black px-1.5 py-0.5 rounded-full shadow-2xs">❄️ 寒流降雪警戒</span>
+                        <div class="bg-gradient-to-b from-indigo-100/60 to-white p-3 rounded-xl border-2 border-indigo-400 shadow-2xs space-y-1 relative">
+                            <span class="absolute -top-2 right-2 text-[10px] bg-indigo-600 text-white font-black px-1.5 py-0.5 rounded-full shadow-2xs">🥶 全趟最低溫</span>
                             <div class="flex items-center justify-between font-black">
                                 <span class="text-red-600 font-mono">DAY 6 (12/27)</span>
-                                <span>❄️ 急凍・降雪</span>
+                                <span>🥶 高原極寒</span>
                             </div>
                             <div class="text-slate-800 font-bold">霧島神宮・人吉 ➔ 熊本</div>
-                            <div class="text-sky-700 font-mono font-black text-sm">-3°C ~ 6°C (熊本 0~10°C)</div>
-                            <div class="text-[11px] text-slate-700 leading-tight font-medium">驟降 10°C！霧島有降雪機率，厚羽絨、發熱衣、毛帽手套防滑鞋全上！</div>
+                            <div class="text-indigo-800 font-mono font-black text-sm">-3°C ~ 4°C (熊本 0~5°C)</div>
+                            <div class="text-[11px] text-slate-700 leading-tight font-medium">霧島低至 -3°C！厚羽絨、毛帽手套防滑鞋全上，山區慎防結冰！</div>
                         </div>
                         <!-- Day 7 -->
-                        <div class="bg-gradient-to-b from-sky-100/50 to-white p-3 rounded-xl border-2 border-sky-300 shadow-2xs space-y-1 relative">
-                            <span class="absolute -top-2 right-2 text-[10px] bg-indigo-600 text-white font-black px-1.5 py-0.5 rounded-full shadow-2xs">極寒返台 ⚠️</span>
+                        <div class="bg-white/95 p-3 rounded-xl border border-sky-200 shadow-2xs space-y-1">
                             <div class="flex items-center justify-between font-black">
                                 <span class="text-red-600 font-mono">DAY 7 (12/28)</span>
-                                <span>🌧️ 濕冷極寒</span>
+                                <span>🌧️ 濕冷細雨</span>
                             </div>
                             <div class="text-slate-800 font-bold">熊本城・成趣園 ➔ 機場</div>
-                            <div class="text-sky-800 font-mono font-black text-sm">-2°C ~ 5°C ｜ 🌧️14%</div>
-                            <div class="text-[11px] text-slate-700 leading-tight font-medium">白天最高僅 5°C！厚羽絨+暖暖包必備，進機場可脫下收進手提/託運。</div>
+                            <div class="text-sky-800 font-mono font-black text-sm">1°C ~ 9°C ｜ 🌧️24%</div>
+                            <div class="text-[11px] text-slate-600 leading-tight">清晨仍冷 (1°C) 微幅回溫，備厚羽絨＋摺疊傘與暖暖包。</div>
                         </div>
                         <!-- 穿搭核心叮嚀卡 -->
                         <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-3 rounded-xl border border-amber-200 shadow-2xs space-y-1">

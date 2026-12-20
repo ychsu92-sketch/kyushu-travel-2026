@@ -477,17 +477,17 @@
       },
       "weather": {
         "city": "熊本市區 (辛島町/上下通)",
-        "condition": "晨霧・多雲乾爽",
-        "icon": "🌫️",
-        "temp_min": 1,
-        "temp_max": 13,
-        "temp_display": "1°C ~ 13°C",
-        "pop": "1%",
-        "feeling": "清晨低溫起霧・日夜溫差達 12°C",
-        "clothing": "發熱衣 + 毛衣 + 防風保暖夾克，配舒適長褲。傍晚下機及夜間逛商店街僅 1~5°C，圍巾必備。",
+        "condition": "晴時多雲・乾爽舒適",
+        "icon": "🌤️",
+        "temp_min": 5,
+        "temp_max": 14,
+        "temp_display": "5°C ~ 14°C",
+        "pop": "0%",
+        "feeling": "少雨晴朗・早晚偏涼 (5°C)",
+        "clothing": "發熱衣 + 毛衣 + 防風保暖外套，配舒適長褲。傍晚下機與夜間逛商店街偏涼，可備輕薄圍巾。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     },
     {
@@ -816,17 +816,17 @@
       },
       "weather": {
         "city": "阿蘇高地 ➔ 黑川溫泉秘湯",
-        "condition": "陰天多雲・微涼乾爽",
+        "condition": "陰天多雲・早晚寒涼",
         "icon": "☁️",
         "temp_min": 1,
-        "temp_max": 14,
-        "temp_display": "1°C ~ 14°C",
-        "pop": "13%",
-        "feeling": "比往年溫和・早晚山區仍寒涼",
-        "clothing": "洋蔥式穿搭！白天高溫可達 14°C 相當舒適，但大觀峰風大與黑川入夜會降至 1°C，備好防風羽絨外套與毛帽。",
+        "temp_max": 12,
+        "temp_display": "1°C ~ 12°C",
+        "pop": "8%",
+        "feeling": "降雨機率低・山區入夜降至 1°C",
+        "clothing": "洋蔥式穿搭！白天高溫 12°C 相當好活動，但大觀峰風大與黑川入夜偏冷，備好防風羽絨外套與毛帽。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     },
     {
@@ -1120,17 +1120,17 @@
       },
       "weather": {
         "city": "高千穗峽 ➔ 宮崎日向灘",
-        "condition": "陰天多雲・溫暖舒適",
-        "icon": "☁️",
-        "temp_min": 6,
+        "condition": "多雲・宮崎晨霧偏暖",
+        "icon": "🌫️",
+        "temp_min": 4,
         "temp_max": 17,
-        "temp_display": "高千穗 6°C~16°C ｜ 宮崎 11°C~17°C",
-        "pop": "20%~29%",
-        "feeling": "體感舒適偏暖・留意零星陣雨",
-        "clothing": "高千穗峽谷早晚微涼穿防風外套，午後抵宮崎高溫 17°C 溫暖舒適，穿開襟毛衣或薄夾克即可，建議隨身帶摺疊傘。",
+        "temp_display": "高千穗 4°C~15°C ｜ 宮崎 8°C~17°C",
+        "pop": "8%~12%",
+        "feeling": "體感偏暖舒適・留意山區能見度",
+        "clothing": "高千穗峽谷微涼穿防風外套，午後抵宮崎高溫 17°C 相當溫暖，開襟毛衣或薄夾克即可。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     },
     {
@@ -1438,17 +1438,17 @@
       },
       "weather": {
         "city": "宮崎日南海岸 ➔ 鹿兒島",
-        "condition": "多雲偶毛毛雨・白天溫暖",
-        "icon": "🌦️",
-        "temp_min": 6,
-        "temp_max": 18,
-        "temp_display": "6°C ~ 18°C",
-        "pop": "17%",
-        "feeling": "全趟最暖日・海濱偶有細雨",
-        "clothing": "長袖上衣 + 輕便防潑水風衣即可（白天高溫 18°C），攜帶摺疊傘或連帽外套應對海邊細雨，好走防滑鞋為主。",
+        "condition": "陰天多雲・白天溫暖",
+        "icon": "☁️",
+        "temp_min": 9,
+        "temp_max": 19,
+        "temp_display": "9°C ~ 19°C",
+        "pop": "35%",
+        "feeling": "全趟最暖日 (19°C)・入夜變天前兆",
+        "clothing": "白天高溫 19°C 非常溫暖！穿輕便防潑水風衣、好走鞋並隨身攜帶摺疊傘，晚上轉冷備好外套。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     },
     {
@@ -1735,17 +1735,17 @@
       },
       "weather": {
         "city": "鹿兒島市區・櫻島火山",
-        "condition": "偶有毛毛雨・渡輪海風",
-        "icon": "🌧️",
-        "temp_min": 6,
-        "temp_max": 15,
-        "temp_display": "6°C ~ 15°C",
-        "pop": "39%",
-        "feeling": "降雨機率較高・海灣風勢明顯",
-        "clothing": "防潑水連帽防風外套 + 摺疊傘必備！搭櫻島渡輪甲板風雨較涼，晚間開始有冷空氣南下，可多帶一件中層刷毛。",
+        "condition": "寒流報到・雨雪警戒",
+        "icon": "❄️",
+        "temp_min": 1,
+        "temp_max": 9,
+        "temp_display": "1°C ~ 9°C",
+        "pop": "75%",
+        "feeling": "⚠️ 驟降 10°C・高降雨/降雪機率",
+        "clothing": "⚠️ 寒流提前報到！務必穿防水防風厚羽絨外套＋備妥雨傘，櫻島渡輪甲板風雨極冷，毛帽圍巾手套備齊。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     },
     {
@@ -2032,17 +2032,17 @@
       },
       "weather": {
         "city": "霧島高原 ➔ 人吉 ➔ 熊本",
-        "condition": "寒流急凍・霧島降雪警戒",
-        "icon": "❄️",
+        "condition": "全趟最冷・高原乾冷",
+        "icon": "🥶",
         "temp_min": -3,
-        "temp_max": 10,
-        "temp_display": "霧島 -3°C~6°C ｜ 熊本 0°C~10°C",
-        "pop": "25%",
-        "feeling": "⚠️ 寒流報到驟降 10°C・高原有降雪機率",
-        "clothing": "⚠️ 本趟極寒重頭戲！務必穿上最厚防風防水羽絨、保暖發熱衣褲、毛帽、圍巾、厚手套與防滑保暖鞋，山區駕車注意路面結冰。",
+        "temp_max": 5,
+        "temp_display": "霧島 -3°C~4°C ｜ 熊本 0°C~5°C",
+        "pop": "22%~25%",
+        "feeling": "⚠️ 霧島低至 -3°C・留意路面結冰",
+        "clothing": "⚠️ 全趟氣溫最低點！最厚羽絨、發熱衣褲、毛帽、圍巾、厚手套與防滑保暖鞋全上，山區自駕務必注意殘雪與暗冰。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     },
     {
@@ -2269,17 +2269,17 @@
       },
       "weather": {
         "city": "熊本市區 (熊本城/機場返台)",
-        "condition": "寒流濕冷・偶有細雨",
+        "condition": "濕冷微雨・微幅回溫",
         "icon": "🌧️",
-        "temp_min": -2,
-        "temp_max": 5,
-        "temp_display": "-2°C ~ 5°C",
-        "pop": "14%",
-        "feeling": "⚠️ 全日極寒（最高僅 5°C）・晨間結霜",
-        "clothing": "清晨低至 -2°C、白天最高也僅 5°C！厚羽絨外套、發熱衣與暖暖包必備；建議可穿好脫好收的防風厚外套，進機場與回台方便收納。",
+        "temp_min": 1,
+        "temp_max": 9,
+        "temp_display": "1°C ~ 9°C",
+        "pop": "24%",
+        "feeling": "清晨仍冷 (1°C)・偶有細雨",
+        "clothing": "清晨低至 1°C、白天最高約 9°C，仍需厚羽絨外套＋暖暖包與摺疊傘；進機場與回台方便脫下收納。",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-17 13:40"
+        "forecast_updated_at": "2026-12-20 09:44"
       }
     }
   ],
