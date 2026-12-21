@@ -2118,7 +2118,7 @@ def build():
                                 <span>❄️ 極寒結霜</span>
                             </div>
                             <div class="text-slate-800 font-bold">霧島神宮・人吉 ➔ 熊本</div>
-                            <div class="text-sky-700 font-mono font-black text-sm">-5°C ~ 3°C (熊本 -1~6°C)</div>
+                            <div class="text-sky-700 font-mono font-black text-sm">-5°C ~ 4°C ｜ 🌧️16% <span class="text-[10px] font-bold text-slate-500">(熊本 -1~5°C)</span></div>
                             <div class="text-[11px] text-slate-700 leading-tight font-medium">全趟最凍！厚羽絨、發熱衣褲、毛帽手套防滑鞋全上，山區留意清晨結冰！</div>
                         </div>
                         <!-- Day 7 -->

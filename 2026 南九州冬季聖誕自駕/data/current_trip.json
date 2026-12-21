@@ -2035,14 +2035,14 @@
         "condition": "❄️ 寒流極凍・晨間路面防結冰",
         "icon": "❄️",
         "temp_min": -5,
-        "temp_max": 6,
-        "temp_display": "霧島 -5°C~3°C ｜ 熊本 -1°C~6°C",
-        "pop": "22%",
+        "temp_max": 5,
+        "temp_display": "霧島 -5°C~4°C ｜ 熊本 -1°C~5°C",
+        "pop": "16% (霧島) / 8% (熊本)",
         "feeling": "⚠️ 全趟最極寒！霧島低至 -5°C、最高僅 3°C",
         "clothing": "⚠️ 最強防寒重裝日！厚羽絨、發熱衣褲、毛帽、圍巾、厚手套與防滑保暖鞋全上，前夜降雨後清晨山區極易結冰！",
         "is_climate_avg": false,
         "is_live": true,
-        "forecast_updated_at": "2026-12-21 22:00"
+        "forecast_updated_at": "2026-12-22 04:47"
       }
     },
     {
