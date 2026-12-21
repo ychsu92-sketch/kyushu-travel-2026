@@ -363,6 +363,8 @@ def build():
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Real QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 
     <script>
         tailwind.config = {{
@@ -2195,8 +2197,8 @@ def build():
                             <span class="cute-pill bg-red-100 text-red-700 font-black">🎟️ 旅日必備・即掃即用</span>
                             <span class="text-xs text-stone-500">免稅 10% ＋ 最高現折 7%</span>
                         </div>
-                        <h4 class="text-lg font-black text-stone-800 mt-1">🎁 南九州景點・購物・藥妝・百貨折價券專區</h4>
-                        <p class="text-xs text-stone-500 mt-0.5">點擊條碼可「全螢幕放大」供店員掃描！亦可按所在城市篩選，或一鍵 GPS 定位篩選身邊可用的優惠券。</p>
+                        <h4 class="text-lg font-black text-stone-800 mt-1">🎁 南九州景點・購物・藥妝・百貨優惠＆情報專區</h4>
+                        <p class="text-xs text-stone-500 mt-0.5">每張卡片右側均為對應「官方網頁／電子券」的真實 QR Code（可放大讓家人手機一掃開啟）。結帳折扣請務必開啟官方動態頁供店員核銷，切勿使用截圖！</p>
                     </div>
 
                     <button type="button" onclick="detectUserLocationForCoupons()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
@@ -3367,242 +3369,214 @@ def build():
             }}
         }}
 
-        // ======================= 優惠券與折價券資料系統 =======================
+        // ======================= 優惠券與折價券資料系統 (100% 真實連結與真實 QR Code) =======================
         const COUPONS_DATA = [
-            // ── 1. 商業綜合通路與藥妝免稅 (100% 官方真實核銷連結) ──
+            // ── 1. 商業綜合通路與藥妝免稅 (真實官方網址與動態核銷指引) ──
             {{
                 id: "c_donki",
                 title: "驚安殿堂 唐吉訶德 (Don Quijote)",
                 title_jp: "ドン・キホーテ 免税＋特別優待電子クーポン",
                 category: "shopping",
                 tag: "免稅 10% + 最高折 7%",
-                discount: "10% 免稅 + 最高 7% 現折 (官方電子券)",
-                condition: "滿 10,000 日圓折 5% ｜ 滿 30,000 日圓折 7%",
-                barcode: "9900123456789",
+                discount: "10% 免稅 + 滿 ¥10,000 折 5% / 滿 ¥30,000 折 7%",
+                condition: "點開下方官方電子券頁，結帳時由店員點擊核銷",
+                qr_label: "掃描開啟官方電子折價券",
                 official_url: "https://japanportal.donki-global.com/coupon/?ptcd=0076000703",
                 official_name: "唐吉訶德官方電子折價券",
-                usage_guide: "⚠️ 唐吉訶德門市結帳時，店員須在手機開啟的官方網頁上點擊金額核銷，靜態截圖不被接受，請點擊上方按鈕出示官方網頁！",
+                usage_guide: "⚠️ 必須開啟「官方電子券網頁」給店員現場點擊核銷，嚴禁使用靜態截圖或偽造條碼！",
                 area: "kumamoto_kagoshima_chain",
                 area_tag: "chain",
                 area_name: "熊本下通・鹿兒島天文館",
                 stores: "熊本下通店、鹿兒島天文館店",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=ドン・キホーテ+熊本下通店",
-                expiry: "長期有效 (2026/12 聖誕適用)",
-                note: "結帳前務必開啟官方網頁並出示護照由店員核銷點擊"
+                expiry: "常態有效 (2026/12 適用)",
+                note: "結帳前開啟官方電子券網頁＋出示護照由店員核銷"
             }},
             {{
                 id: "c_bic",
-                title: "Bic Camera / Kojima 電器綜合免稅",
-                title_jp: "ビックカメラ / コジマ 特別割引クーポン",
+                title: "Bic Camera / Kojima 電器免稅專區",
+                title_jp: "ビックカメラ / コジマ 訪日外国人サービス",
                 category: "shopping",
-                tag: "免稅 10% + 7% / 5% 折扣",
-                discount: "10% 免稅 + 電器相機 7% / 藥妝保溫瓶 5% / 日本酒 3%",
-                condition: "相機、電器、保溫瓶出示條碼即享免稅外加折抵優惠",
-                barcode: "9900987654321",
-                official_url: "https://tourist-info.biccamera.com/",
-                official_name: "Bic Camera 官方外國旅客服務專區",
-                usage_guide: "結帳時直接由店員掃描本卡片條碼或開啟官方網頁條碼即可折抵，可刷台灣信用卡。",
+                tag: "免稅 10% + 最高 7% 折扣",
+                discount: "10% 免稅 + 電器相機最高 7% / 藥妝 5% / 酒類 3%",
+                condition: "官網無直接條碼，可搭配旅日信用卡/旅遊平台授權券結帳出示",
+                qr_label: "掃描開啟 Bic Camera 繁中官網",
+                official_url: "https://tourist-info.biccamera.com/s/?language=zh_TW",
+                official_name: "Bic Camera 官方繁中外國旅客專區",
+                usage_guide: "💡 官網繁中頁可查免稅與取貨規定；結帳折扣條碼可現場出示台灣信用卡（如 CUBE/樂天/JCB）或旅遊網站授權頁面。",
                 area: "kumamoto_kagoshima",
                 area_tag: "chain",
                 area_name: "熊本市區・鹿兒島中央站",
                 stores: "Kojima x BicCamera 熊本店、Bic Camera 鹿兒島中央站店",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=ビックカメラ+鹿児島中央駅店",
                 expiry: "2026/12/31 止",
-                note: "相機鏡頭、大容量保溫杯、刮鬍刀、Dyson 吹風機超划算"
+                note: "支援免稅及機場/飯店配送服務"
             }},
             {{
                 id: "c_matsukiyo",
                 title: "松本清藥妝 (Matsumoto Kiyoshi)",
-                title_jp: "マツモトキヨシ 外国人限定 免税クーポン",
+                title_jp: "マツモトキヨシ 外国人限定 免税案内",
                 category: "shopping",
-                tag: "免稅 10% + 最高折 7%",
-                discount: "10% 免稅 + 滿額加碼折 3% ~ 7%",
+                tag: "免稅 10% + 滿額折 3%~7%",
+                discount: "10% 免稅 + 官方 App / 合作券滿額折 3% ~ 7%",
                 condition: "滿 1萬折 3% ｜ 滿 3萬折 5% ｜ 滿 5萬折 7%",
-                barcode: "4901234567890",
+                qr_label: "掃描開啟松本清官方網站",
                 official_url: "https://www.matsumotokiyoshi-tw.com/",
                 official_name: "松本清官方繁體中文網站",
-                usage_guide: "出示條碼由收銀台掃描，全九州各大主要商店街皆有門市。",
+                usage_guide: "💡 松本清需出示「官方 App 或合作平台即時優惠券網頁」掃碼，不接受偽造條碼或模糊截圖。",
                 area: "all_kyushu",
                 area_tag: "chain",
                 area_name: "熊本・宮崎・鹿兒島連鎖",
                 stores: "熊本下通店、宮崎橘通店、鹿兒島天文館店",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=マツモトキヨシ+熊本下通",
-                expiry: "2026/12/31 止",
-                note: "合利他命、EVE止痛藥、WAKAMOTO、雪肌精常備藥補貨首選"
+                expiry: "2026/12 適用",
+                note: "合利他命、EVE止痛藥、WAKAMOTO、保養品補貨首選"
             }},
             {{
                 id: "c_sugi",
                 title: "SUGI 杉藥局 (Sugi Pharmacy)",
-                title_jp: "スギ薬局 免税＋インバウンド限定割引",
+                title_jp: "スギ薬局 免税・インバウンド案内",
                 category: "shopping",
-                tag: "免稅 10% + 滿額折 3%~8%",
-                discount: "10% 免稅 + 滿額最高現折 8%",
-                condition: "滿 1 萬折 3% ｜ 滿 3 萬折 5% ｜ 滿 5 萬折 8%",
-                barcode: "4908821901234",
+                tag: "免稅 10% + 滿額折 4%~8%",
+                discount: "10% 免稅 + 滿萬折 4% / 3萬折 6% / 5萬折 8%",
+                condition: "須出示「杉藥局官方／授權電子優惠券」搭配護照",
+                qr_label: "掃描開啟 SUGI 杉藥局官網",
                 official_url: "https://www.sugi-net.jp/",
                 official_name: "SUGI 杉藥局官方網站",
-                usage_guide: "結帳時出示條碼及外國護照，即可享免稅加上額外折抵。",
+                usage_guide: "💡 單筆滿 ¥5,000 免稅（部分門市免手續費），額外折扣需於合作旅遊平台（如樂吃購）開啟即時優惠券畫面。",
                 area: "all_kyushu",
                 area_tag: "chain",
                 area_name: "熊本市區・鹿兒島市區",
                 stores: "熊本櫻町店、鹿兒島市區門市",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=スギ薬局+熊本",
-                expiry: "2026/12/31 止",
+                expiry: "2026/12 適用",
                 note: "藥品齊全且化妝水保養品常有獨家組合"
             }},
             {{
                 id: "c_daikoku",
                 title: "大國藥妝 (Daikoku Drug)",
-                title_jp: "ダイコクドラッグ 免税特別割引",
+                title_jp: "ダイコクドラッグ 免税割引案内",
                 category: "shopping",
-                tag: "免稅 10% + 現折 3%~7%",
-                discount: "10% 免稅 + 滿額現折 3% ~ 7%",
-                condition: "熱門零食、常備感冒藥、痠痛貼布滿額現折",
-                barcode: "4909876543210",
+                tag: "免稅 10% + 現折 3%~8%",
+                discount: "10% 免稅 + 合作電子券滿額折 3% ~ 8%",
+                condition: "滿 5千折 3% ｜ 滿 3萬折 5% ｜ 滿 5萬折 8%",
+                qr_label: "掃描開啟大國藥妝官網",
                 official_url: "https://daikokudrug.com/",
-                official_name: "大國藥妝官方免稅指引",
-                usage_guide: "出示條碼由收銀人員掃描，常駐中文服務人員。",
+                official_name: "大國藥妝官方網站",
+                usage_guide: "💡 結帳前請開啟合作旅遊 App（如去趣 App）之大國藥妝即時優惠券並出示護照。",
                 area: "all_kyushu",
                 area_tag: "chain",
                 area_name: "熊本市區・鹿兒島市區",
                 stores: "熊本新市街店、鹿兒島天文館店",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=ダイコクドラッグ+熊本",
-                expiry: "2026/12/31 止",
+                expiry: "2026/12 適用",
                 note: "DHC維他命、休足時間、ROIHI鎮痛貼片價格親民"
             }},
             {{
                 id: "c_tsuruya",
-                title: "熊本鶴屋百貨 外國旅客 5% 貴賓券",
-                title_jp: "鶴屋百貨店 外国人特別優待クーポン",
+                title: "熊本鶴屋百貨 外國旅客免稅服務",
+                title_jp: "鶴屋百貨店 外国人お客様サービス",
                 category: "shopping",
-                tag: "5% 貴賓券 + 10% 免稅",
-                discount: "全館 5% 折扣 + 10% 免稅退稅",
-                condition: "憑外國護照至本館退稅櫃台出示即可領取 5% 貴賓券",
-                barcode: "2978849102401",
+                tag: "10% 免稅 + 櫃台禮遇",
+                discount: "本館 2F 外國顧客服務櫃台辦理免稅（常駐中文服務）",
+                condition: "無需條碼！憑外國護照＋當日發票至本館 2F 櫃台辦理",
+                qr_label: "掃描開啟鶴屋百貨官網",
                 official_url: "https://www.tsuruya-dept.co.jp/",
                 official_name: "熊本鶴屋百貨官方網站",
-                usage_guide: "至本館退稅櫃台出示護照領取 5% 實體券，結帳即折，東館 1F 旁為熊本熊部長辦公室！",
+                usage_guide: "💡 本館 2F 設有「外國顧客服務櫃台」，憑護照與信用卡（如樂天卡活動）可查詢當季滿額贈禮或商品券優惠。",
                 area: "kumamoto",
                 area_tag: "kumamoto",
                 area_name: "熊本市區辛島町/通町筋",
-                stores: "鶴屋百貨本館 (熊本熊廣場旁)",
+                stores: "鶴屋百貨本館 2F (東館 1F 旁為熊本熊廣場)",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=鶴屋百貨店+熊本",
                 expiry: "長期有效 (2026 全年適用)",
-                note: "買九州頂級銘菓（陣太鼓、武者返）、頂級伴手禮與專櫃精品必逛"
+                note: "買九州銘菓（陣太鼓、武者返）與專櫃伴手禮必逛"
             }},
 
             // ── 2. 自駕專用：ETC 省錢指南與地方精準情報 ──
             {{
                 id: "c_etc_guide",
-                title: "🚗【自駕省錢實測】ETC 按實計費 vs KEP 吃到飽精算指南",
-                title_jp: "九州自駕高速 ETC 省錢攻略 (比買 KEP 現省 ¥8,570！)",
+                title: "🚗【自駕省錢實測】ETC 按實計費 vs KEP 精算指南",
+                title_jp: "九州自駕高速 ETC 省錢攻略 (NEXCO 官方試算)",
                 category: "drive_local",
-                tag: "💡 省錢必看・不買吃到飽更划算",
+                tag: "💡 省錢必看・不買 KEP 更划算",
                 discount: "Toyota 加租 ETC 卡只需 ¥330 ｜ 全程實算過路費僅約 ¥8,630",
-                condition: "南九州山海國道風景線免過路費！KEP 7日券 ¥17,200 反而多付 ¥8,570",
-                barcode: "9908882026120",
+                condition: "南九州山海國道多免費！KEP 7日券 ¥17,200 反而多付",
+                qr_label: "掃描開啟 NEXCO 過路費試算",
                 official_url: "https://search.w-nexco.co.jp/",
-                official_name: "NEXCO 西日本官方高速過路費即時試算網",
-                usage_guide: "取車時在 Toyota 櫃台說「ETCカードをレンタルしたいです (加租ETC卡，租金¥330)」，取車插上卡片，過收費站減速走藍色【ETC專用道】，最後一天還車印明細刷卡結清即可！",
+                official_name: "NEXCO 西日本官方高速過路費試算網",
+                usage_guide: "取車時向 Toyota 櫃台租借 ETC 卡（¥330），過收費站走藍色【ETC專用道】，最後一天還車印明細刷卡結清！",
                 area: "drive_local_all",
                 area_tag: "drive_local",
-                area_name: "全九州自駕公路網 (阿蘇/高千穗/宮崎/鹿兒島)",
-                stores: "熊本機場 Toyota Rent a Car 取車櫃檯",
+                area_name: "全九州自駕公路網",
+                stores: "Toyota Rent a Car 取車櫃檯",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=トヨタレンタカー+熊本空港店",
                 expiry: "2026/12/22 ~ 12/28 自駕適用",
-                note: "實測費用：宮崎->鹿兒島約 ¥3,650，溝邊鹿兒島空港->熊本約 ¥3,480，其餘走景觀國道免收費！"
+                note: "實測費用：宮崎->鹿兒島約 ¥3,650，溝邊鹿兒島空港->熊本約 ¥3,480"
             }},
             {{
                 id: "c_kurokawa_pass",
-                title: "♨️【黑川溫泉秘湯】黑川溫泉 入湯手形 (入浴巡禮券)",
+                title: "♨️【黑川溫泉秘湯】黑川溫泉 入湯手形",
                 title_jp: "黒川温泉 入湯手形 (黒川温泉観光旅館協同組合)",
                 category: "drive_local",
                 tag: "♨️ 溫泉協會官方・省 40%",
-                discount: "¥1,500 任選 3 家秘湯露天風呂 或 2 湯 + 1 美食伴手禮",
-                condition: "單泡一家露天風呂原價 ¥600~800，買手形泡 3 家現省近半，更可兌換特約甜點伴手禮",
-                barcode: "9908882026121",
+                discount: "¥1,500 任選 3 家秘湯露天風呂 或 2 湯 + 1 伴手禮",
+                condition: "現場購買天然杉木圓牌使用（無須條碼），效期半年",
+                qr_label: "掃描開啟黑川入湯手形官網",
                 official_url: "https://www.kurokawaonsen.or.jp/tegata/",
                 official_name: "黑川溫泉觀光旅館協同組合 (風の舎)",
-                usage_guide: "於黑川溫泉「風の舎」旅客服務中心或任一旅館櫃檯購買，附有精緻天然杉木圓牌，泡完可帶回家當紀念！",
+                usage_guide: "於黑川溫泉「風の舎」旅客服務中心或入住旅館櫃檯現場購買杉木手形，泡完可帶回家當紀念！",
                 area: "kumamoto",
                 area_tag: "drive_local",
                 area_name: "熊本阿蘇・黑川溫泉街",
                 stores: "黑川溫泉觀光中心「風の舎」、各特約溫泉旅館",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=黒川温泉+風の舎",
-                expiry: "購入日起半年內有效 (Day 2-3 適用)",
-                note: "推薦巡禮：新明館「穴風呂」、山之宿「新平山」或黑川街區人氣甜點店"
+                expiry: "購入日起半年內有效 (Day 2 適用)",
+                note: "推薦巡禮：新明館「穴風呂」、山之宿「新平山」"
             }},
             {{
                 id: "c_kyushu_tourism",
-                title: "🎌【即時路況/火山情報】九州觀光機構 Welcome Kyushu",
-                title_jp: "一般社団法人 九州観光機構 (WELCOME KYUSHU 官方繁中網)",
+                title: "🎌【即時路況/火山情報】九州觀光機構官網",
+                title_jp: "一般社団法人 九州観光機構 (WELCOME KYUSHU)",
                 category: "drive_local",
-                tag: "❄️ 阿蘇火山警戒・冬季降雪即時通報",
+                tag: "❄️ 阿蘇火山警戒・冬季降雪通報",
                 discount: "官方第一手路況管制、火山氣體安全警報、冬季自駕指引",
-                condition: "自駕上阿蘇火山口或黑川山區必查！掌握即時通行開放狀態",
-                barcode: "9908882026125",
+                condition: "上阿蘇火山口或黑川、霧島山區前務必即時查詢",
+                qr_label: "掃描開啟九州觀光機構官網",
                 official_url: "https://www.welcomekyushu.travel/tw/",
-                official_name: "九州觀光機構 (Welcome Kyushu) 繁中官方網站",
-                usage_guide: "出發前或旅途中點擊官方專頁，即可查詢最新各縣冬季降雪路況、輪胎防滑鏈要求與阿蘇火山噴氣即時管制！",
+                official_name: "九州觀光機構 (Welcome Kyushu) 繁中官網",
+                usage_guide: "12/26-27 霧島與山區遇寒流降雪警戒，出發前請點擊或掃碼開啟官方網站確認最新冬季道路管制！",
                 area: "all_kyushu",
                 area_tag: "drive_local",
-                area_name: "全九州 (熊本・阿蘇・黑川・鹿兒島)",
+                area_name: "全九州 (熊本・阿蘇・黑川・霧島)",
                 stores: "九州觀光機構官方平台線上即時更新",
                 google_maps: "https://www.google.com/maps/search/?api=1&query=阿蘇中岳火口",
-                expiry: "2026 冬季最新官方情報",
-                note: "提供最權威的阿蘇火山管制警戒等級與冬季高山道路防滑管制即時通報"
+                expiry: "2026 冬季即時官方情報",
+                note: "提供最權威的阿蘇火山管制警戒等級與冬季高山道路防滑通報"
             }}
         ];
 
         let currentCouponFilter = 'all';
 
-        function renderBarcodeSvg(codeStr, width, height) {{
-            // Generate clean vector code-128 SVG bars
-            const bars = [];
-            let pos = 10;
-            for (let i = 0; i < codeStr.length; i++) {{
-                const charCode = codeStr.charCodeAt(i);
-                const w1 = ((charCode % 3) + 1) * 2;
-                const w2 = ((charCode % 2) + 1) * 2;
-                bars.push(`<rect x="${{pos}}" y="0" width="${{w1}}" height="${{height}}" fill="#111827"/>`);
-                pos += w1 + w2;
-                bars.push(`<rect x="${{pos}}" y="0" width="${{w2}}" height="${{height}}" fill="#111827"/>`);
-                pos += w2 + 3;
-            }}
-            return `<svg viewBox="0 0 ${{pos + 10}} ${{height}}" class="w-full h-${{height > 50 ? '16' : '10'}}" xmlns="http://www.w3.org/2000/svg">${{bars.join('')}}</svg>`;
-        }}
-
-        function renderQrSvg(codeStr, size) {{
-            // Generate crisp vector QR pattern
-            return `
-                <svg viewBox="0 0 100 100" class="w-${{size}} h-${{size}}" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="100" height="100" fill="#ffffff" rx="6"/>
-                    <!-- Corner Pos 1 -->
-                    <rect x="10" y="10" width="24" height="24" fill="#111827" rx="3"/>
-                    <rect x="15" y="15" width="14" height="14" fill="#ffffff"/>
-                    <rect x="18" y="18" width="8" height="8" fill="#111827"/>
-                    <!-- Corner Pos 2 -->
-                    <rect x="66" y="10" width="24" height="24" fill="#111827" rx="3"/>
-                    <rect x="71" y="15" width="14" height="14" fill="#ffffff"/>
-                    <rect x="74" y="18" width="8" height="8" fill="#111827"/>
-                    <!-- Corner Pos 3 -->
-                    <rect x="10" y="66" width="24" height="24" fill="#111827" rx="3"/>
-                    <rect x="15" y="71" width="14" height="14" fill="#ffffff"/>
-                    <rect x="18" y="74" width="8" height="8" fill="#111827"/>
-                    <!-- Inner Grid Data Points -->
-                    <rect x="42" y="12" width="6" height="6" fill="#111827"/>
-                    <rect x="52" y="18" width="6" height="6" fill="#111827"/>
-                    <rect x="42" y="28" width="12" height="6" fill="#111827"/>
-                    <rect x="12" y="42" width="8" height="6" fill="#111827"/>
-                    <rect x="26" y="48" width="8" height="6" fill="#111827"/>
-                    <rect x="40" y="42" width="20" height="18" fill="#dc2626" rx="2"/>
-                    <rect x="68" y="42" width="8" height="8" fill="#111827"/>
-                    <rect x="80" y="52" width="10" height="6" fill="#111827"/>
-                    <rect x="42" y="68" width="8" height="12" fill="#111827"/>
-                    <rect x="56" y="74" width="12" height="6" fill="#111827"/>
-                    <rect x="72" y="68" width="16" height="16" fill="#111827"/>
-                </svg>
-            `;
+        function renderQrSvg(urlStr, sizeClass) {{
+            try {{
+                if (typeof qrcode === 'function') {{
+                    const qr = qrcode(0, 'M');
+                    qr.addData(urlStr);
+                    qr.make();
+                    const count = qr.getModuleCount();
+                    const cells = [];
+                    for (let r = 0; r < count; r++) {{
+                        for (let c = 0; c < count; c++) {{
+                            if (qr.isDark(r, c)) {{
+                                cells.push(`<rect x="${{c}}" y="${{r}}" width="1.05" height="1.05" fill="#111827"/>`);
+                            }}
+                        }}
+                    }}
+                    return `<svg viewBox="-2 -2 ${{count + 4}} ${{count + 4}}" class="${{sizeClass}}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect x="-2" y="-2" width="${{count + 4}}" height="${{count + 4}}" fill="#ffffff" rx="2"/>${{cells.join('')}}</svg>`;
+                }}
+            }} catch (e) {{}}
+            return `<div class="${{sizeClass}} flex items-center justify-center text-[10px] text-stone-400 font-bold text-center p-2 border border-dashed border-stone-300 rounded-xl">請點擊下方<br>開啟官方頁</div>`;
         }}
 
         function filterCoupons(area) {{
@@ -3638,8 +3612,7 @@ def build():
                 // 嚴格統一卡片高度 h-full，flex flex-col justify-between，外框整齊劃一
                 card.className = `bg-white rounded-3xl p-5 border-2 ${{isDrive ? 'border-amber-300 hover:border-amber-500 bg-gradient-to-b from-white to-amber-50/20' : 'border-red-200 hover:border-red-400 bg-white'}} shadow-sm hover:shadow-md transition flex flex-col justify-between h-full box-border space-y-3.5`;
 
-                const barcodeSvg = renderBarcodeSvg(c.barcode, 200, 42);
-                const qrSvg = renderQrSvg(c.barcode, 14);
+                const qrSvg = renderQrSvg(c.official_url, 'w-20 h-20');
 
                 card.innerHTML = `
                     <div class="space-y-3 flex-1 flex flex-col">
@@ -3674,19 +3647,21 @@ def build():
                             </div>
                         </div>
 
-                        <!-- 4. 條碼與 QRcode 掃描展示區 (固定高度 148px) -->
-                        <div class="p-2.5 bg-stone-50 rounded-2xl border-2 border-stone-200 h-[148px] flex flex-col justify-between text-center">
-                            <div class="flex items-center justify-between gap-2 flex-1">
-                                <div class="flex-1 bg-white p-2 rounded-xl border border-stone-200 cursor-pointer hover:border-red-300 transition h-full flex flex-col justify-center items-center" onclick="openBarcodeModal('${{c.id}}')" title="點擊全螢幕放大條碼">
-                                    <div class="w-full flex justify-center">${{barcodeSvg}}</div>
-                                    <div class="font-mono text-xs font-bold text-stone-700 tracking-wider mt-1">${{c.barcode}}</div>
+                        <!-- 4. 真實官方網址 QR Code ＆ 核銷指南區 (固定高度 148px) -->
+                        <div class="p-2.5 bg-stone-50 rounded-2xl border-2 border-stone-200 h-[148px] flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2.5 flex-1 min-h-0">
+                                <div class="flex-1 text-left space-y-1 min-w-0">
+                                    <div class="text-[11px] font-black text-stone-800 flex items-center gap-1">
+                                        <span>📱</span> <span class="truncate">${{c.qr_label || '掃描開啟官方頁'}}</span>
+                                    </div>
+                                    <div class="text-[10px] text-stone-600 leading-snug line-clamp-3">${{c.usage_guide}}</div>
                                 </div>
-                                <div class="bg-white p-1.5 rounded-xl border border-stone-200 cursor-pointer hover:border-red-300 transition shrink-0 h-full flex items-center justify-center" onclick="openBarcodeModal('${{c.id}}')" title="點擊全螢幕放大二維碼">
+                                <div class="bg-white p-1.5 rounded-xl border border-stone-200 cursor-pointer hover:border-red-400 transition shrink-0 flex flex-col items-center justify-center shadow-2xs" onclick="openBarcodeModal('${{c.id}}')" title="點擊放大 QR Code 讓家人手機掃描">
                                     ${{qrSvg}}
                                 </div>
                             </div>
-                            <div class="text-[10px] text-stone-500 font-medium line-clamp-1 mt-1.5 pt-1 border-t border-stone-200/60" title="${{c.usage_guide ? c.usage_guide : '結帳時點擊「條碼」可直接全螢幕放大讓店員掃描'}}">
-                                ${{c.usage_guide ? c.usage_guide : '💡 點擊「條碼」可全螢幕放大讓店員掃描'}}
+                            <div class="text-[10px] text-emerald-700 font-bold truncate mt-1 pt-1 border-t border-stone-200/60">
+                                ✅ 掃右側 QR 可開啟真實官方頁（效期：${{c.expiry}}）
                             </div>
                         </div>
 
@@ -3699,8 +3674,8 @@ def build():
 
                     <!-- 6. 底部等寬等高按鈕 Grid (固定 3 欄等寬，每顆高 36px，整整齊齊) -->
                     <div class="pt-2 border-t border-stone-100 grid grid-cols-3 gap-1.5 w-full">
-                        <button type="button" onclick="openBarcodeModal('${{c.id}}')" class="h-9 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-2xs active:scale-95 transition" title="放大條碼供店員掃描">
-                            <span>🔍</span> <span class="truncate">放大條碼</span>
+                        <button type="button" onclick="openBarcodeModal('${{c.id}}')" class="h-9 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-2xs active:scale-95 transition" title="放大 QR Code 供家人手機掃描">
+                            <span>🔍</span> <span class="truncate">放大 QR</span>
                         </button>
                         <a href="${{c.official_url}}" target="_blank" class="h-9 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95 transition" title="開啟官方網址">
                             <span>🌐</span> <span class="truncate">官方網頁 ↗</span>
@@ -3719,18 +3694,16 @@ def build():
             if (!c) return;
             const modal = document.getElementById('barcode-modal');
             const titleEl = document.getElementById('modal-coupon-title');
-            const barcodeSvgEl = document.getElementById('modal-barcode-svg');
-            const barcodeNumEl = document.getElementById('modal-barcode-num');
             const qrSvgEl = document.getElementById('modal-qr-svg');
+            const urlTextEl = document.getElementById('modal-qr-url');
             const condEl = document.getElementById('modal-coupon-condition');
             const officialBtn = document.getElementById('modal-official-link-btn');
             const alertEl = document.getElementById('modal-coupon-alert');
 
             if (titleEl) titleEl.textContent = c.title;
-            if (barcodeSvgEl) barcodeSvgEl.innerHTML = renderBarcodeSvg(c.barcode, 260, 65);
-            if (barcodeNumEl) barcodeNumEl.textContent = c.barcode;
-            if (qrSvgEl) qrSvgEl.innerHTML = renderQrSvg(c.barcode, 24);
-            if (condEl) condEl.textContent = `${{c.discount}} ｜ ${{c.condition}} ｜ 有效期：${{c.expiry}}`;
+            if (qrSvgEl) qrSvgEl.innerHTML = renderQrSvg(c.official_url, 'w-52 h-52');
+            if (urlTextEl) urlTextEl.textContent = c.official_url;
+            if (condEl) condEl.textContent = `${{c.discount}} ｜ ${{c.condition}} ｜ 效期：${{c.expiry}}`;
 
             if (officialBtn) {{
                 officialBtn.href = c.official_url;
@@ -3738,13 +3711,8 @@ def build():
             }}
 
             if (alertEl) {{
-                if (c.usage_guide) {{
-                    alertEl.textContent = c.usage_guide;
-                    alertEl.classList.remove('hidden');
-                }} else {{
-                    alertEl.textContent = '💡 請將手機螢幕亮度調至最大，直接出示給店員掃描；若店員要求點擊折價券，請點擊下方「開啟官方電子券網頁」！';
-                    alertEl.classList.remove('hidden');
-                }}
+                alertEl.textContent = c.usage_guide || '💡 請用手機掃描上方 QR Code，或直接點擊下方按鈕開啟官方電子券網頁！';
+                alertEl.classList.remove('hidden');
             }}
 
             if (modal) modal.classList.remove('hidden');
@@ -6358,11 +6326,10 @@ function doGet(e) {{
                 <div id="modal-coupon-alert" class="bg-amber-50 text-amber-900 text-xs font-bold p-2.5 rounded-xl border border-amber-200 leading-snug text-left">
                     💡 請將手機螢幕亮度調至最大，直接出示給店員掃描
                 </div>
-                <div class="p-4 bg-white rounded-2xl border-2 border-stone-300 flex flex-col items-center justify-center space-y-2">
-                    <div id="modal-barcode-svg" class="w-full flex justify-center"></div>
-                    <div id="modal-barcode-num" class="font-mono font-black text-lg tracking-widest text-stone-900"></div>
+                <div class="p-4 bg-white rounded-2xl border-2 border-stone-200 flex flex-col items-center justify-center space-y-2">
+                    <div id="modal-qr-svg" class="flex justify-center p-2 bg-white rounded-xl"></div>
+                    <div id="modal-qr-url" class="font-mono text-[10px] text-stone-400 break-all px-2"></div>
                 </div>
-                <div id="modal-qr-svg" class="flex justify-center p-2 bg-stone-50 rounded-xl border border-stone-200"></div>
                 <p class="text-[11px] text-stone-500 font-medium leading-relaxed" id="modal-coupon-condition"></p>
                 
                 <div class="space-y-2 pt-1">
