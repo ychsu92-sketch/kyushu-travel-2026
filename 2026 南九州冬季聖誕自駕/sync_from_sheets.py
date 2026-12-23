@@ -51,11 +51,13 @@ def sync():
                 day_data[row_title.strip()] = cell_val
         days.append(day_data)
 
-    # 讀取 費用
+    # 讀取 費用 (動態讀到合計列或第 200 列)
     ws_cost = wb['費用']
     expenses = []
-    for r in range(18, 42):
+    for r in range(18, min(ws_cost.max_row + 1, 200)):
         row_vals = [ws_cost.cell(r, c).value for c in range(2, 16)]
+        if str(row_vals[0] or '').strip().startswith('合計'):
+            break
         if any(row_vals[:6]) and row_vals[1]:
             expenses.append({
                 'date': str(row_vals[0] or ''),

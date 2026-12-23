@@ -5186,20 +5186,30 @@ function doPost(e) {{
     var uncle = (data.uncle !== undefined) ? !!data.uncle : true;
     var note = data.note || "";
 
-    // 尋找第 18 列以後第一個「消費項目 (Column C, 第3欄)」為空的列
+    // 動態尋找「合計 TOTAL」所在列，在其上方找空白列；若已滿則自動在合計列上方插入新列
+    var lastRow = sheet.getLastRow();
+    var totalRow = -1;
+    for (var r = 18; r <= lastRow; r++) {{
+      var bVal = String(sheet.getRange(r, 2).getValue() || "").trim();
+      if (bVal.indexOf("合計") === 0) {{
+        totalRow = r;
+        break;
+      }}
+    }}
+    if (totalRow === -1) totalRow = Math.max(lastRow + 1, 42);
+
     var targetRow = -1;
-    for (var r = 18; r <= 41; r++) {{
+    for (var r = 18; r < totalRow; r++) {{
       var val = sheet.getRange(r, 3).getValue();
       if (!val || val.toString().trim() === "") {{
         targetRow = r;
         break;
       }}
     }}
-    
-    // 若 18~41 列已滿，則在合計列 (原第 42 列) 上方插入新列
+
     if (targetRow === -1) {{
-      targetRow = 42;
-      sheet.insertRowBefore(42);
+      targetRow = totalRow;
+      sheet.insertRowBefore(totalRow);
     }}
 
     // 寫入欄位至對應欄位 (Column B 至 O)
