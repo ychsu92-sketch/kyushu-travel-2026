@@ -132,8 +132,8 @@
     }
   ],
   "expense_summary": {
-    "total_spent_twd": 91983.06,
-    "per_person_avg_twd": 22995.8,
+    "total_spent_twd": 95915.06,
+    "per_person_avg_twd": 23978.8,
     "status": "已平帳 (收支平衡)"
   },
   "pre_trip_bookings": [
@@ -3813,7 +3813,7 @@
       "payer": "阿嚕",
       "currency": "JPY",
       "amount_orig": 15686.0,
-      "amount_twd": 3222.0,
+      "amount_twd": 3208.0,
       "split": {
         "achun": true,
         "alu": true,
@@ -3828,7 +3828,7 @@
       "payer": "阿純",
       "currency": "JPY",
       "amount_orig": 70400.0,
-      "amount_twd": 14462.0,
+      "amount_twd": 14399.0,
       "split": {
         "achun": true,
         "alu": true,
@@ -3873,7 +3873,7 @@
       "payer": "阿嚕",
       "currency": "JPY",
       "amount_orig": 27115.0,
-      "amount_twd": 5570.0,
+      "amount_twd": 5546.0,
       "split": {
         "achun": true,
         "alu": true,
@@ -3888,7 +3888,97 @@
       "payer": "阿純",
       "currency": "JPY",
       "amount_orig": 95562.0,
-      "amount_twd": 19631.0,
+      "amount_twd": 19545.0,
+      "split": {
+        "achun": true,
+        "alu": true,
+        "ayee": true,
+        "yijhang": true
+      }
+    },
+    {
+      "day": "2026-12-23 00:00:00",
+      "item": "午餐",
+      "category": "餐飲",
+      "payer": "阿姨",
+      "currency": "JPY",
+      "amount_orig": 8400.0,
+      "amount_twd": 1718.0,
+      "split": {
+        "achun": true,
+        "alu": true,
+        "ayee": true,
+        "yijhang": true
+      }
+    },
+    {
+      "day": "2026-12-23 00:00:00",
+      "item": "草莓大福",
+      "category": "餐飲",
+      "payer": "阿姨",
+      "currency": "JPY",
+      "amount_orig": 478.0,
+      "amount_twd": 98.0,
+      "split": {
+        "achun": true,
+        "alu": true,
+        "ayee": true,
+        "yijhang": true
+      }
+    },
+    {
+      "day": "2026-12-23 00:00:00",
+      "item": "超市",
+      "category": "餐飲",
+      "payer": "阿姨",
+      "currency": "JPY",
+      "amount_orig": 2724.0,
+      "amount_twd": 557.0,
+      "split": {
+        "achun": true,
+        "alu": true,
+        "ayee": true,
+        "yijhang": true
+      }
+    },
+    {
+      "day": "2026-12-23 00:00:00",
+      "item": "超市",
+      "category": "餐飲",
+      "payer": "阿姨",
+      "currency": "JPY",
+      "amount_orig": 6933.0,
+      "amount_twd": 1418.0,
+      "split": {
+        "achun": true,
+        "alu": true,
+        "ayee": true,
+        "yijhang": true
+      }
+    },
+    {
+      "day": "2026-12-23 00:00:00",
+      "item": "停車",
+      "category": "交通",
+      "payer": "阿純",
+      "currency": "JPY",
+      "amount_orig": 600.0,
+      "amount_twd": 123.0,
+      "split": {
+        "achun": true,
+        "alu": true,
+        "ayee": true,
+        "yijhang": true
+      }
+    },
+    {
+      "day": "2026-12-23 00:00:00",
+      "item": "布丁",
+      "category": "餐飲",
+      "payer": "阿姨",
+      "currency": "JPY",
+      "amount_orig": 1000.0,
+      "amount_twd": 205.0,
       "split": {
         "achun": true,
         "alu": true,

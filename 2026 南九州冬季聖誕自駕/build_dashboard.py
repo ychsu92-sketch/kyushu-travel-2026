@@ -1569,14 +1569,20 @@ def build():
                 <!-- 📊 Google 試算表已登記公費項目 (動態列表) -->
                 <div class="cute-card p-5 border-2 border-stone-200 space-y-3 bg-white/95">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-stone-100 gap-2">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="text-base">📋</span>
                             <h4 class="text-sm font-black text-stone-800">Google 試算表已登記公費支出明細</h4>
-                            <span class="cute-pill bg-emerald-100 text-emerald-800 text-[10px]" id="base-expenses-count-badge">7 筆</span>
+                            <span class="cute-pill bg-emerald-100 text-emerald-800 text-[10px]" id="base-expenses-count-badge">13 筆</span>
+                            <span id="sheet-pull-status" class="text-[11px] font-bold text-stone-500"></span>
                         </div>
-                        <a href="https://docs.google.com/spreadsheets/d/1P4niaKfXpHnrlVkiexFmxa2Q0U7kwOvj6yUINn--WNo/edit" target="_blank" class="text-xs text-amber-800 hover:text-amber-900 font-bold flex items-center gap-1 self-start sm:self-auto">
-                            <span>開啟 2026家族🇯🇵南九州 雲端試算表 ↗</span>
-                        </a>
+                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                            <button type="button" onclick="syncExpensesFromGoogleSheet(true)" id="btn-pull-sheet" class="px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-2xs transition">
+                                <span>🔄</span><span>立即從試算表同步</span>
+                            </button>
+                            <a href="https://docs.google.com/spreadsheets/d/1P4niaKfXpHnrlVkiexFmxa2Q0U7kwOvj6yUINn--WNo/edit" target="_blank" class="text-xs text-amber-800 hover:text-amber-900 font-bold flex items-center gap-1">
+                                <span>開啟雲端試算表 ↗</span>
+                            </a>
+                        </div>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-xs text-left text-stone-700">
@@ -4645,6 +4651,105 @@ def build():
             }}
         }}
 
+        const EXPENSE_SHEET_ID = '1P4niaKfXpHnrlVkiexFmxa2Q0U7kwOvj6yUINn--WNo';
+
+        function parseGvizNum(cell) {{
+            if (!cell) return 0;
+            if (typeof cell.v === 'number') return cell.v;
+            const raw = String(cell.v ?? cell.f ?? '').replace(/[^0-9.\-]/g, '');
+            const num = parseFloat(raw);
+            return isNaN(num) ? 0 : num;
+        }}
+
+        function parseGvizBool(cell) {{
+            if (!cell) return false;
+            if (typeof cell.v === 'boolean') return cell.v;
+            return String(cell.v ?? cell.f ?? '').trim().toUpperCase() === 'TRUE';
+        }}
+
+        function getGvizText(cell) {{
+            if (!cell) return '';
+            if (cell.f && typeof cell.v === 'string' && cell.v.startsWith('Date(')) return cell.f;
+            if (cell.v != null) return String(cell.v);
+            if (cell.f != null) return String(cell.f);
+            return '';
+        }}
+
+        async function syncExpensesFromGoogleSheet(isManual = false) {{
+            const statusEl = document.getElementById('sheet-pull-status');
+            const btnEl = document.getElementById('btn-pull-sheet');
+            if (statusEl) statusEl.textContent = '⏳ 正在同步試算表...';
+            if (btnEl) btnEl.disabled = true;
+
+            try {{
+                const url = `https://docs.google.com/spreadsheets/d/${{EXPENSE_SHEET_ID}}/gviz/tq?sheet=${{encodeURIComponent('費用')}}&tqx=out:json&_=${{Date.now()}}`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const text = await res.text();
+                const match = text.match(/setResponse\(([\s\S]*)\);?\s*$/);
+                if (!match) throw new Error('Invalid gviz response');
+                const payload = JSON.parse(match[1]);
+                const rows = (payload && payload.table && payload.table.rows) || [];
+
+                let headerFound = false;
+                const parsedItems = [];
+                rows.forEach(row => {{
+                    const c = row.c || [];
+                    const colB = getGvizText(c[1]).trim();
+                    const colC = getGvizText(c[2]).trim();
+                    if (!headerFound) {{
+                        if (colB.includes('行程天數') || colC.includes('消費項目')) {{
+                            headerFound = true;
+                        }}
+                        return;
+                    }}
+                    if (!colC) return;
+                    const payer = getGvizText(c[4]).trim();
+                    if (!payer) return;
+                    const currency = getGvizText(c[5]).trim() || 'TWD';
+                    const amountOrig = parseGvizNum(c[6]);
+                    const amountTwd = Math.round(parseGvizNum(c[7]) * 100) / 100;
+                    if (amountTwd <= 0 && amountOrig <= 0) return;
+
+                    parsedItems.push({{
+                        day: colB || '-',
+                        item: colC,
+                        category: getGvizText(c[3]).trim() || '其他',
+                        payer: payer,
+                        currency: currency,
+                        amount_orig: amountOrig || amountTwd,
+                        amount_twd: amountTwd,
+                        split: {{
+                            achun: parseGvizBool(c[8]),
+                            alu: parseGvizBool(c[9]),
+                            ayee: parseGvizBool(c[10]),
+                            yijhang: parseGvizBool(c[11])
+                        }}
+                    }});
+                }});
+
+                if (parsedItems.length > 0) {{
+                    TRIP_DATA.expenses_list = parsedItems;
+                    const nowTime = new Date().toTimeString().slice(0, 5);
+                    localStorage.setItem('kyushu_synced_sheet_expenses', JSON.stringify({{
+                        updatedAt: nowTime,
+                        items: parsedItems
+                    }}));
+                    renderCosts();
+                    if (statusEl) statusEl.innerHTML = `<span class="text-emerald-700">🟢 已即時同步 (${{nowTime}})</span>`;
+                    if (isManual) showToast(`✅ 已從 Google 試算表同步最新 ${{parsedItems.length}} 筆支出！`);
+                }} else {{
+                    if (statusEl) statusEl.textContent = '⚠️ 試算表暫無資料';
+                }}
+            }} catch (err) {{
+                console.error('Sheet pull failed:', err);
+                if (statusEl) statusEl.textContent = '⚠️ 離線或連線逾時（顯示已快取資料）';
+                if (isManual) showToast('⚠️ 無法連線 Google 試算表，請確認網路狀態');
+            }} finally {{
+                if (btnEl) btnEl.disabled = false;
+            }}
+        }}
+
         function initCosts() {{
             const webhookUrl = localStorage.getItem('kyushu_google_sheet_webhook') || '';
             const webhookInput = document.getElementById('webhook-url-input');
@@ -4661,8 +4766,16 @@ def build():
                 }}
             }}
 
+            try {{
+                const cached = JSON.parse(localStorage.getItem('kyushu_synced_sheet_expenses') || 'null');
+                if (cached && Array.isArray(cached.items) && cached.items.length >= ((TRIP_DATA.expenses_list || []).length)) {{
+                    TRIP_DATA.expenses_list = cached.items;
+                }}
+            }} catch (e) {{}}
+
             updatePayerAndSplitOptions();
             renderCosts();
+            syncExpensesFromGoogleSheet(false);
         }}
 
         function renderCosts() {{
@@ -4707,8 +4820,18 @@ def build():
                 }}
             }});
 
-            // 2. 累加本地即時記帳的小項目 (尚未回寫或額外暫存者)
+            // 2. 累加本地即時記帳的小項目 (若尚未出現在 Google 試算表中才計入，避免雙向同步重複加總)
+            const isAlreadyInSheet = (cItem) => baseList.some(b =>
+                String(b.item || '').trim() === String(cItem.item || '').trim() &&
+                resolveMemberKey(b.payer) === resolveMemberKey(cItem.payer) &&
+                Math.abs(Number(b.amount_twd || 0) - Number(cItem.amount_twd || 0)) <= 5
+            );
+
             customList.forEach(item => {{
+                if (isAlreadyInSheet(item)) {{
+                    item.synced = true;
+                    return;
+                }}
                 const twd = Number(item.amount_twd || 0);
                 customSpentTotal += twd;
 
